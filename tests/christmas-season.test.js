@@ -154,6 +154,40 @@ test("o layout só carrega os assets de Natal quando o tema está ativo", () => 
     assert.match(withChristmas, /class="christmas-lights"/);
 });
 
+test("o jogo aparece na home somente quando a temporada está ativa", () => {
+    const config = { ...CONFIG, start: "12-20", end: "01-06" };
+    const gameUrl = "https://willian-hm.github.io/natal-fab/ultimo-deploy/index.html";
+
+    for (const [date, active] of [
+        ["2026-12-19T12:00:00Z", false],
+        ["2026-12-20T12:00:00Z", true],
+        ["2027-01-06T12:00:00Z", true],
+        ["2027-01-07T12:00:00Z", false]
+    ]) {
+        const html = templates.render("index.html", {
+            SITEURL: "",
+            SITENAME: "Fábrica",
+            isChristmas: isChristmasSeason(config, new Date(date)),
+            featuredProjects: []
+        });
+
+        if (active) {
+            assert.ok(html.includes(`src="${gameUrl}"`));
+            assert.ok(html.includes(`href="${gameUrl}"`));
+            assert.match(html, /title="Jogo O Último Deploy do Ano"/);
+            assert.match(html, /<h1 id="christmas-game-title">Feliz Natal da Fábrica de Software<\/h1>/);
+            assert.match(html, /id="christmas-game-fullscreen" type="button" hidden/);
+            assert.match(html, /allowfullscreen/);
+            assert.doesNotMatch(html, /Transformamos ideias em soluções\./);
+            assert.doesNotMatch(html, /class="hero-overlay"/);
+        } else {
+            assert.ok(!html.includes(gameUrl));
+            assert.match(html, /Transformamos ideias em soluções\./);
+            assert.match(html, /class="hero-overlay"/);
+        }
+    }
+});
+
 test("a home e a equipe recebem os enfeites de Natal", () => {
     const index = templates.render("index.html", {
         SITEURL: "",
@@ -165,8 +199,6 @@ test("a home e a equipe recebem os enfeites de Natal", () => {
         featuredProjects: []
     });
 
-    assert.match(index, /christmas-eyebrow/);
-    assert.match(index, /Feliz Natal da Fábrica de Software/);
     assert.match(index, /christmas-lab/);
     assert.match(index, /christmas-ascii-tree/);
     assert.match(index, /data-christmas-command="npm install natal"/);

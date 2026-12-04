@@ -44,6 +44,24 @@ const canvas = document.getElementById('particle-canvas');
 const ctx = canvas.getContext('2d');
 
 const isChristmas = document.documentElement.dataset.season === 'christmas';
+const gameFrame = document.getElementById('christmas-game-frame');
+const fullscreenButton = document.getElementById('christmas-game-fullscreen');
+const fullscreenError = document.getElementById('christmas-game-error');
+
+if (gameFrame && fullscreenButton && fullscreenError &&
+    document.fullscreenEnabled && gameFrame.requestFullscreen) {
+    fullscreenButton.hidden = false;
+    fullscreenButton.addEventListener('click', async () => {
+        fullscreenError.hidden = true;
+        try {
+            await gameFrame.requestFullscreen();
+        } catch (error) {
+            console.error('Não foi possível abrir o jogo em tela cheia:', error);
+            fullscreenError.textContent = 'Não foi possível abrir em tela cheia. Use a opção de abrir em uma nova guia.';
+            fullscreenError.hidden = false;
+        }
+    });
+}
 
 const particles = [];
 const particleCount = isChristmas ? 60 : 80;
@@ -61,8 +79,8 @@ function resizeCanvas() {
     const oldWidth = canvas.width;
     const oldHeight = canvas.height;
 
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    canvas.width = isChristmas ? canvas.parentElement.clientWidth : window.innerWidth;
+    canvas.height = isChristmas ? canvas.parentElement.clientHeight : window.innerHeight;
 
     const scaleX = canvas.width / oldWidth;
     const scaleY = canvas.height / oldHeight;
@@ -78,6 +96,9 @@ function resizeCanvas() {
 }
 
 window.addEventListener('resize', resizeCanvas);
+if (isChristmas && typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(resizeCanvas).observe(canvas.parentElement);
+}
 resizeCanvas();
 
 class Particle {

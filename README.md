@@ -133,7 +133,9 @@ Durante uma janela anual configurável, o site ganha decoração e animações d
 Natal: neve caindo, luzes no cabeçalho, chapéus de Papai Noel nas fotos da
 equipe, cartões em estilo de doce de Natal e saudações sazonais. O tema é
 aplicado a todas as páginas (inclusive as administrativas) e desliga sozinho
-ao final da janela.
+ao final da janela. Na página inicial, o jogo **O Último Deploy do Ano**
+substitui o conteúdo da seção inicial, com opções de tela cheia (quando
+suportada pelo navegador) e de abrir em outra guia.
 
 As datas ficam no `.env` e **não têm ano**, então a mesma configuração vale
 para todos os anos:

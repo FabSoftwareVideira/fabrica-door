@@ -44,30 +44,36 @@
 {% endblock %}
 
 {% block content %}
+{% if not isChristmas %}
 <canvas id="particle-canvas"></canvas>
+{% endif %}
 
 {# ── HERO ── #}
 <section class="hero">
+  {% if isChristmas %}
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+  <div class="christmas-game" aria-labelledby="christmas-game-title">
+    <h1 id="christmas-game-title">Feliz Natal da Fábrica de Software</h1>
+    <iframe id="christmas-game-frame" src="https://willian-hm.github.io/natal-fab/ultimo-deploy/index.html"
+      title="Jogo O Último Deploy do Ano" allowfullscreen></iframe>
+    <div class="christmas-game-actions">
+      <button id="christmas-game-fullscreen" type="button" hidden>Tela cheia</button>
+      <a href="https://willian-hm.github.io/natal-fab/ultimo-deploy/index.html"
+        target="_blank" rel="noopener noreferrer">Abrir jogo em uma nova guia</a>
+    </div>
+    <p class="christmas-game-error" id="christmas-game-error" role="alert" hidden></p>
+  </div>
+  <button class="scroll-hint" aria-label="Role para baixo ou use as setas do teclado">
+    <span class="scroll-arrow">↓</span>
+  </button>
+  {% else %}
   <div class="hero-overlay">
     <div class="hero-content">
-      {% if isChristmas %}
-      <p class="christmas-eyebrow">
-        <span aria-hidden="true">🎄</span>
-        Feliz Natal da Fábrica de Software
-        <span aria-hidden="true">🎄</span>
-      </p>
-      {% endif %}
       <h1>Transformamos ideias em soluções.</h1>
       <p>
         A Fábrica de Software é uma iniciativa dos professores de Informática
         do <strong>Instituto Federal Catarinense – Campus Videira</strong>.
       </p>
-      {% if isChristmas %}
-      <p class="christmas-wish">
-        Que este Natal renove a criatividade — e que o Ano Novo traga muitos
-        projetos para transformar a educação.
-      </p>
-      {% endif %}
       <div class="hero-buttons">
         <a href="{{ SITEURL }}/sobre" class="btn-primary">Conheça-nos</a>
         <a href="{{ SITEURL }}/contato" class="btn-secondary">Fale Conosco</a>
@@ -77,6 +83,7 @@
       <span class="scroll-arrow">↓</span>
     </button>
   </div>
+  {% endif %}
 </section>
 
 {# ── DIFERENCIAIS ── #}
